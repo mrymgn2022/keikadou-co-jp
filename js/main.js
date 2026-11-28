@@ -177,14 +177,46 @@
     pt.addEventListener('click', function (e) { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
   }
 
-  /* ---- 本日の営業表示（日曜定休。店舗ページは data-hours / data-fri で店ごとの時間） ---- */
+  /* ---- 本日の営業表示（2026-11-28 改定）
+     日本時間で判定。日曜定休、月曜が祝日なら月曜も休み。金曜と祝日の前日は遅い時間（data-late）、それ以外は data-hours。
+     祝日は法律の決まり（固定日・ハッピーマンデー・春分/秋分の計算式・振替休日・国民の休日）から毎年自動で計算する ---- */
+  var jpHolidayCache = {};
+  function jpHolidays(y) {
+    if (jpHolidayCache[y]) return jpHolidayCache[y];
+    var h = {}, key = function (m, d) { return m + '-' + d; };
+    var nthMonday = function (m, n) { var f = new Date(Date.UTC(y, m - 1, 1)).getUTCDay(); return 1 + ((8 - f) % 7) + 7 * (n - 1); };
+    var k = y - 1980, q = Math.floor(k / 4);
+    [[1, 1], [1, nthMonday(1, 2)], [2, 11], [2, 23], [3, Math.floor(20.8431 + 0.242194 * k - q)], [4, 29], [5, 3], [5, 4], [5, 5],
+     [7, nthMonday(7, 3)], [8, 11], [9, nthMonday(9, 3)], [9, Math.floor(23.2488 + 0.242194 * k - q)], [10, nthMonday(10, 2)], [11, 3], [11, 23]]
+      .forEach(function (p) { h[key(p[0], p[1])] = 1; });
+    var base = {}; for (var b in h) base[b] = 1;
+    for (var t = Date.UTC(y, 0, 2); t < Date.UTC(y, 11, 31); t += 864e5) {   // 国民の休日（祝日にはさまれた平日）
+      var dt = new Date(t), p = new Date(t - 864e5), n = new Date(t + 864e5);
+      if (!base[key(dt.getUTCMonth() + 1, dt.getUTCDate())] && dt.getUTCDay() !== 0 &&
+          base[key(p.getUTCMonth() + 1, p.getUTCDate())] && base[key(n.getUTCMonth() + 1, n.getUTCDate())]) h[key(dt.getUTCMonth() + 1, dt.getUTCDate())] = 1;
+    }
+    for (var s = Date.UTC(y, 0, 1); s <= Date.UTC(y, 11, 31); s += 864e5) {  // 振替休日（日曜の祝日のあと、最初の平日）
+      var sd = new Date(s);
+      if (sd.getUTCDay() === 0 && base[key(sd.getUTCMonth() + 1, sd.getUTCDate())]) {
+        var u = s + 864e5; while (h[key(new Date(u).getUTCMonth() + 1, new Date(u).getUTCDate())]) u += 864e5;
+        h[key(new Date(u).getUTCMonth() + 1, new Date(u).getUTCDate())] = 1;
+      }
+    }
+    return (jpHolidayCache[y] = h);
+  }
+  function isJpHoliday(d) { return !!jpHolidays(d.getUTCFullYear())[(d.getUTCMonth() + 1) + '-' + d.getUTCDate()]; }
   document.querySelectorAll('[data-today]').forEach(function (el) {
-    var d = new Date(), day = d.getDay();
-    var hours = el.getAttribute('data-hours');
-    var fri = el.getAttribute('data-fri');
-    if (day === 0) { el.textContent = '本日（日曜）は定休日です'; el.classList.add('closed'); if (!hours) el.style.color = '#e9a84b'; return; }
-    if (hours) { el.textContent = '本日の営業 ' + ((day === 5 && fri) ? fri + '（金曜）' : hours) + ' ／ 日曜定休'; }
-    else { el.textContent = '本日 17:00（バーカドヤ）／18:00 より営業（日曜定休）'; el.style.color = '#f0ece4'; }
+    var now = new Date(Date.now() + 9 * 3600e3);          // 日本時間（UTC+9）。以下 getUTC* で読む
+    var day = now.getUTCDay(), hol = isJpHoliday(now), eve = isJpHoliday(new Date(now.getTime() + 864e5));
+    var hours = el.getAttribute('data-hours'), late = el.getAttribute('data-late');
+    var closedNote = ' ／ 日曜定休（月曜が祝日の場合は月曜も休み）';
+    if (day === 0 || (day === 1 && hol)) {
+      el.textContent = day === 0 ? '本日（日曜）は定休日です' : '本日（月曜・祝日）は定休日です';
+      el.classList.add('closed'); if (!hours) el.style.color = '#e9a84b'; return;
+    }
+    var isLate = day === 5 || eve, why = day === 5 ? '（金曜）' : '（祝日の前日）';
+    if (hours) { el.textContent = '本日の営業 ' + (isLate && late ? late + why : hours) + closedNote; }
+    else { el.textContent = '本日 17:00（バーカドヤ）／18:00 より翌' + (isLate ? '4:00' : '3:00') + 'まで営業' + (isLate ? why : ''); el.style.color = '#f0ece4'; }
   });
 
   /* ---- 電話番号のタップを Google アナリティクスに記録（phone_call イベント） ---- */
