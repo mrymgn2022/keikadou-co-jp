@@ -466,3 +466,27 @@ main { display: block; }
   .mapWrap-all iframe { height: 380px; }
   .mapKeys { grid-template-columns: 1fr; }
 }
+
+/* ---------- お問い合わせフォーム（contact.html、2026-12-01） ---------- */
+.cNote { margin: -6px 0 20px; }
+.cForm { max-width: 760px; display: grid; gap: 18px; }
+.cRow { display: grid; gap: 6px; }
+.cRow > label { font-size: 14px; color: var(--white); letter-spacing: .04em; }
+.cRow .req { display: inline-block; margin-left: 8px; padding: 1px 6px; font-size: 11px; color: #000; background: var(--accent); vertical-align: 1px; }
+.cForm input[type=text], .cForm input[type=email], .cForm input[type=tel], .cForm select, .cForm textarea {
+  width: 100%; padding: 11px 12px; font: inherit; font-size: 16px; color: var(--text); background: var(--panel-2);
+  border: 1px solid var(--line-strong); border-radius: 0; }
+.cForm select { appearance: auto; }
+.cForm textarea { resize: vertical; min-height: 150px; line-height: 1.7; }
+.cForm input:focus, .cForm select:focus, .cForm textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
+.cForm ::placeholder { color: #7d776e; }
+.cHint { color: var(--muted); font-size: 12px; }
+.cAgree label { font-size: 14px; color: var(--text); display: flex; gap: 8px; align-items: center; }
+.cAgree input { width: 18px; height: 18px; accent-color: var(--accent); }
+.cPriv { margin: 4px 0 0; font-size: 12px; color: var(--muted); line-height: 1.7; }
+.cSubmit .btn { min-width: 200px; font-size: 15px; padding: 12px 24px; cursor: pointer; background: transparent; }
+.cSubmit .btn:disabled { opacity: .5; cursor: wait; }
+.cStatus { margin: 8px 0 0; font-size: 14px; min-height: 1.5em; }
+.cStatus.ok { color: var(--accent-2); }
+.cStatus.err { color: #ff8a7a; }
+.cTrap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
