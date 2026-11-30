@@ -490,3 +490,12 @@ main { display: block; }
 .cStatus.ok { color: var(--accent-2); }
 .cStatus.err { color: #ff8a7a; }
 .cTrap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+
+/* ---------- ヘッダー右上のお問い合わせ（2026-12-01） ---------- */
+#headContact .headCta { display: inline-block; font-size: 12px; letter-spacing: .12em; color: #000; background: var(--accent); border: 1px solid var(--accent); padding: 2px 12px; margin: 0 8px 4px 0; }
+#headContact .headCta:hover { background: var(--accent-2); border-color: var(--accent-2); color: #000; }
+.headCtaM { display: none; }
+@media (max-width: 640px) {
+  #header .headInner { gap: 8px; }
+  .headCtaM { display: inline-block; margin-left: auto; flex: 0 0 auto; font-size: 11px; letter-spacing: .04em; line-height: 1; color: #000; background: var(--accent); padding: 8px 9px; white-space: nowrap; }
+}
