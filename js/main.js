@@ -216,7 +216,7 @@
     }
     var isLate = day === 5 || eve, why = day === 5 ? '（金曜）' : '（祝日の前日）';
     if (hours) { el.textContent = '本日の営業 ' + (isLate && late ? late + why : hours) + closedNote; }
-    else { el.textContent = '本日 17:00（バーカドヤ）／18:00 より翌' + (isLate ? '4:00' : '3:00') + 'まで営業' + (isLate ? why : ''); el.style.color = '#f0ece4'; }
+    else { el.textContent = '本日 17:00 より翌' + (isLate ? '4:00' : '3:00') + 'まで営業' + (isLate ? why : ''); el.style.color = '#f0ece4'; }
   });
 
   /* ---- 電話番号のタップを Google アナリティクスに記録（phone_call イベント） ---- */
