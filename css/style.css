@@ -120,7 +120,7 @@ table { border-collapse: collapse; width: 100%; }
 #pageTitBnr h1 { font-size: 30px; color: var(--white); letter-spacing: .12em; }
 #pageTitBnr h1 small { display: block; font-family: var(--sans); font-size: 11px; color: var(--accent-2); letter-spacing: .3em; text-transform: uppercase; margin-top: 4px; }
 #pageTitBnr.bnr-kadoya { background-image: url(../images/kadoya-counter.webp); }
-#pageTitBnr.bnr-kuri { background-image: url(../images/kuri-interior-wide.webp); }
+#pageTitBnr.bnr-kuri { background-image: url(../images/kuri-exterior.webp); background-position: center 30%; } /* 2026-12-01 店内写真から外観に差し替え */
 #pageTitBnr.bnr-tenjin { background-image: url(../images/tenjin-interior.webp); }
 #pageTitBnr.bnr-kasuga { background-image: url(../images/kasuga-terrace.webp); }
 #pageTitBnr.bnr-highball { background-image: url(../images/kadoya-backlit.webp); }
