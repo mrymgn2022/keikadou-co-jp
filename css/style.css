@@ -122,7 +122,7 @@ table { border-collapse: collapse; width: 100%; }
 #pageTitBnr.bnr-kadoya { background-image: url(../images/kadoya-counter.webp); }
 #pageTitBnr.bnr-kuri { background-image: url(../images/kuri-exterior.webp); background-position: center 30%; } /* 2026-12-01 店内写真から外観に差し替え */
 #pageTitBnr.bnr-tenjin { background-image: url(../images/tenjin-n-sake.webp); } /* 2026-12-01 店内写真から日本酒の写真に差し替え */
-#pageTitBnr.bnr-kasuga { background-image: url(../images/kasuga-terrace.webp); }
+#pageTitBnr.bnr-kasuga { background-image: url(../images/kasuga-n-terrace.webp); } /* 2026-12-01 差し替え */
 #pageTitBnr.bnr-highball { background-image: url(../images/kadoya-backlit.webp); }
 #pageTitBnr.bnr-ate { background-image: url(../images/hero-foods.webp); }
 #pageTitBnr.bnr-miyagi { background-image: url(../images/kuri-rice-greens.webp); }
