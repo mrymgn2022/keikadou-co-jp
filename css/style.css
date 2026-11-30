@@ -170,6 +170,7 @@ h4, .h4 { font-size: 16px; color: var(--accent-2); margin: 20px 0 8px; letter-sp
 .photoGrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
 .photoGrid a { display: block; position: relative; overflow: hidden; border: 1px solid var(--line-strong); background: #000; }
 .photoGrid a img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; transition: transform .4s, opacity .3s; }
+.photoGrid.tall a img { aspect-ratio: 4 / 5; } /* 文字入りの縦長メニュー写真用（くりはら屋の料理、2026-11-30） */
 .photoGrid a:hover img { transform: scale(1.05); opacity: .85; }
 .photoGrid.cols-3 { grid-template-columns: repeat(3, 1fr); }
 .photoGrid.cols-5 { grid-template-columns: repeat(5, 1fr); }
