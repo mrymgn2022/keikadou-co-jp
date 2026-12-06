@@ -205,11 +205,23 @@
     return (jpHolidayCache[y] = h);
   }
   function isJpHoliday(d) { return !!jpHolidays(d.getUTCFullYear())[(d.getUTCMonth() + 1) + '-' + d.getUTCDate()]; }
+  /* 臨時休業（年末年始など）。[開始日, 終了日, 名前, 再開の案内]。全店共通。終わった行は消してよい */
+  var specialClosed = [
+    ['2026-12-31', '2027-01-03', '年末年始のお休み', '1月4日（月）より営業']
+  ];
   document.querySelectorAll('[data-today]').forEach(function (el) {
     var now = new Date(Date.now() + 9 * 3600e3);          // 日本時間（UTC+9）。以下 getUTC* で読む
     var day = now.getUTCDay(), hol = isJpHoliday(now), eve = isJpHoliday(new Date(now.getTime() + 864e5));
     var hours = el.getAttribute('data-hours'), late = el.getAttribute('data-late');
     var closedNote = ' ／ 日曜定休（月曜が祝日の場合は月曜も休み）';
+    var ymd = now.toISOString().slice(0, 10);
+    for (var i = 0; i < specialClosed.length; i++) {
+      var sc = specialClosed[i];
+      if (ymd >= sc[0] && ymd <= sc[1]) {
+        el.textContent = '本日は' + sc[2] + 'です（' + sc[3] + '）';
+        el.classList.add('closed'); if (!hours) el.style.color = '#e9a84b'; return;
+      }
+    }
     if (day === 0 || (day === 1 && hol)) {
       el.textContent = day === 0 ? '本日（日曜）は定休日です' : '本日（月曜・祝日）は定休日です';
       el.classList.add('closed'); if (!hours) el.style.color = '#e9a84b'; return;
