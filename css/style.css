@@ -499,3 +499,7 @@ main { display: block; }
   #header .headInner { gap: 8px; }
   .headCtaM { display: inline-block; margin-left: auto; flex: 0 0 auto; font-size: 11px; letter-spacing: .04em; line-height: 1; color: #000; background: var(--accent); padding: 8px 9px; white-space: nowrap; }
 }
+
+/* ---------- ヘッダーのメールアドレス（代表番号の下。お問い合わせフォームは 2026-12-08 に廃止） ---------- */
+#headContact .headMail { display: block; font-size: 13px; color: var(--text); letter-spacing: .04em; }
+#headContact .headMail:hover { color: var(--accent-2); }
